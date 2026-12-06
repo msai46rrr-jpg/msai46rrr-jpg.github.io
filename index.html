@@ -477,14 +477,15 @@ h1,h2,h3,.t,.lead,.stage-cap h2,.next h3,.pt,.bigmail a{overflow-wrap:break-word
 .hero-tools button:hover{background:#141516b3}
 .hs-down{font-size:14px;border-bottom:1px solid #ffffff70;padding-bottom:3px}
 .hs.is-paused .hs-dots i::after,.hs.is-paused .hs-slide img{animation-play-state:paused}
-.brand-intro{display:none;position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden;color:#f0f0eb}
+.brand-intro{display:none;position:fixed;inset:0;z-index:200;pointer-events:auto;overflow:hidden;color:#f0f0eb}
+body.intro-running{overflow:hidden}
 .intro-running .brand-intro{display:grid;place-items:center}
-.intro-plane{position:absolute;inset:0;background:#181b1a;animation:openPlane 2.2s var(--ease) both}
-.intro-line{position:absolute;top:58%;left:10%;width:80%;height:1px;background:#cbd9d1;transform-origin:left;box-shadow:0 0 18px #b4c8bd80;animation:drawPlaneLine 2.2s var(--ease) both}
-.intro-word{position:absolute;left:10%;top:calc(58% - 1.5em);font:300 clamp(48px,8vw,116px)/1 var(--f-display);letter-spacing:-.075em;animation:introWord 2.2s var(--ease) both}
-.intro-note{position:absolute;left:10%;top:calc(58% + 24px);font-size:clamp(14px,1.4vw,18px);animation:introWord 2.2s var(--ease) both}
-.intro-running .hs-text{animation:heroBrandIn 2.2s var(--ease) both}
-.intro-running .hs-slide.on img{animation:photoPlaneIn 2.2s var(--ease) both}
+.intro-plane{position:absolute;inset:0;background:#181b1a;animation:openPlane 3s var(--ease) both}
+.intro-line{position:absolute;top:58%;left:10%;width:80%;height:1px;background:#cbd9d1;transform-origin:left;box-shadow:0 0 18px #b4c8bd80;animation:drawPlaneLine 3s var(--ease) both}
+.intro-word{position:absolute;left:10%;top:calc(58% - 1.5em);font:300 clamp(48px,8vw,116px)/1 var(--f-display);letter-spacing:-.075em;animation:introWord 3s var(--ease) both}
+.intro-note{position:absolute;left:10%;top:calc(58% + 24px);font-size:clamp(14px,1.4vw,18px);animation:introWord 3s var(--ease) both}
+.intro-running .hs-text{animation:heroBrandIn 3s var(--ease) both}
+.intro-running .hs-slide.on img{animation:photoPlaneIn 3s var(--ease) both}
 @keyframes drawPlaneLine{0%{transform:scaleX(0);opacity:0}18%{opacity:1}46%,60%{transform:scaleX(1);opacity:1}82%,100%{transform:translateX(110%) scaleX(1);opacity:0}}
 @keyframes openPlane{0%,52%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
 @keyframes introWord{0%,10%{opacity:0;transform:translateY(12px)}30%,54%{opacity:1;transform:none}72%,100%{opacity:0;transform:translateY(-8px)}}
@@ -600,6 +601,7 @@ body.gallery-open{overflow:hidden}
 </style>
 </head>
 <body>
+<div class="brand-intro" aria-hidden="true"><div class="intro-plane"></div><span class="intro-word">ON_Plane</span><span class="intro-line"></span><span class="intro-note">Архитектура личного пространства</span></div>
 
 
 <header class="bar">
@@ -1039,7 +1041,7 @@ function renderHome(){
   let view="grid"; try{view=localStorage.getItem("view")||"grid"}catch(e){}
   $view.innerHTML=`
   <section class="hs" id="hs" aria-label="ON_Plane — избранные проекты">
-    <div class="brand-intro" aria-hidden="true"><div class="intro-plane"></div><span class="intro-word">ON_Plane</span><span class="intro-line"></span><span class="intro-note">Архитектура личного пространства</span></div>
+    
     ${hero.map((h,i)=>`<div class="hs-slide${i===0?" on":""}"><img src="${esc(h.image)}" data-ph="${phCover(h.p)}" alt="${esc(h.p.title)}" ${i>1?'loading="lazy"':""}></div>`).join("")}
     <div class="hs-shade"></div>
     <div class="hs-text wrap">
@@ -1097,23 +1099,19 @@ function renderHome(){
     const nx=slides[(cur+1)%slides.length]?.querySelector("img"); if(nx) nx.loading="eager";
   }
   let paused=reduceMotion;
-  function play(){clearInterval(timer); if(slides.length>1 && !paused) timer=setInterval(()=>show(cur+1),DUR)}
+  function play(){clearInterval(timer); if(slides.length>1 && !paused && !document.hidden && !document.body.classList.contains("intro-running")) timer=setInterval(()=>show(cur+1),DUR)}
   dots.forEach((d,k)=>d.addEventListener("click",()=>{show(k);play()}));
   document.getElementById("hsDown").addEventListener("click",()=>document.getElementById("featuredProject").scrollIntoView({behavior:reduceMotion?"auto":"smooth"}));
   cur=0; show(0); slides[0].classList.remove("was");
   const hs=document.getElementById("hs"), pause=document.getElementById("heroPause");
   function syncPause(){pause.textContent=paused?"Продолжить слайд-шоу":"Пауза слайд-шоу";pause.setAttribute("aria-pressed",String(paused));hs.classList.toggle("is-paused",paused)}
   pause.addEventListener("click",()=>{paused=!paused;syncPause();play()});syncPause();
-  let introTimer;
-  function runIntro(){
-    if(reduceMotion)return;
-    clearInterval(timer);clearTimeout(introTimer);hs.classList.remove("intro-running");void hs.offsetWidth;hs.classList.add("intro-running");
-    introTimer=setTimeout(()=>{hs.classList.remove("intro-running");play()},2200);
-  }
-  document.getElementById("introReplay").addEventListener("click",runIntro);
-  let seen=false;try{seen=sessionStorage.getItem("onplane-intro-v1")==="seen";sessionStorage.setItem("onplane-intro-v1","seen")}catch(e){}
-  if(!seen && !reduceMotion && location.hash!=="#publications")runIntro();else play();
-  const visibility=()=>{if(document.hidden)clearInterval(timer);else if(!hs.classList.contains("intro-running"))play()};
+  document.getElementById("introReplay").addEventListener("click",runBrandIntro);
+  const introStart=()=>clearInterval(timer);
+  document.addEventListener("brand-intro-start",introStart);
+  document.addEventListener("brand-intro-end",play);
+  play();
+  const visibility=()=>{if(document.hidden)clearInterval(timer);else play()};
   document.addEventListener("visibilitychange",visibility);
 
   /* сетка / список */
@@ -1137,7 +1135,7 @@ function renderHome(){
     });
   }
   revealIn($view);
-  stopHome=()=>{clearInterval(timer);clearTimeout(introTimer);document.removeEventListener("visibilitychange",visibility);cancelAnimationFrame(raf);raf=0};
+  stopHome=()=>{clearInterval(timer);document.removeEventListener("brand-intro-start",introStart);document.removeEventListener("brand-intro-end",play);document.removeEventListener("visibilitychange",visibility);cancelAnimationFrame(raf);raf=0};
 }
 
 function renderProject(p){
@@ -1387,6 +1385,28 @@ addEventListener("keydown",e=>{
   if(e.key==="Tab"){const controls=[document.getElementById("lbClose"),document.getElementById("lbPrev"),document.getElementById("lbNext")];const current=controls.indexOf(document.activeElement);e.preventDefault();controls[(current+(e.shiftKey?-1:1)+controls.length)%controls.length].focus()}
 });
 
+/* Полноэкранное вступление при открытии документа, без повторов при навигации. */
+let brandIntroTimer;
+function finishBrandIntro(){
+  clearTimeout(brandIntroTimer);
+  document.body.classList.remove("intro-running");
+  $view.inert=false;
+  document.querySelector(".bar").inert=false;
+  document.dispatchEvent(new Event("brand-intro-end"));
+}
+function runBrandIntro(){
+  if(reduceMotion)return;
+  clearTimeout(brandIntroTimer);
+  document.body.classList.remove("intro-running");
+  void document.querySelector(".brand-intro").offsetWidth;
+  document.body.classList.add("intro-running");
+  $view.inert=true;
+  document.querySelector(".bar").inert=true;
+  document.dispatchEvent(new Event("brand-intro-start"));
+  brandIntroTimer=setTimeout(finishBrandIntro,3000);
+}
+addEventListener("keydown",e=>{if(e.key==="Escape" && document.body.classList.contains("intro-running"))finishBrandIntro()});
+runBrandIntro();
 go();
 </script>
 
