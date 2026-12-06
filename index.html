@@ -480,15 +480,15 @@ h1,h2,h3,.t,.lead,.stage-cap h2,.next h3,.pt,.bigmail a{overflow-wrap:break-word
 .brand-intro{display:none;position:fixed;inset:0;z-index:200;pointer-events:auto;overflow:hidden;color:#f0f0eb}
 body.intro-running{overflow:hidden}
 .intro-running .brand-intro{display:grid;place-items:center}
-.intro-plane{position:absolute;inset:0;background:#181b1a;animation:openPlane 3s var(--ease) both}
-.intro-line{position:absolute;top:58%;left:10%;width:80%;height:1px;background:#cbd9d1;transform-origin:left;box-shadow:0 0 18px #b4c8bd80;animation:drawPlaneLine 3s var(--ease) both}
-.intro-word{position:absolute;left:10%;top:calc(58% - 1.5em);font:300 clamp(48px,8vw,116px)/1 var(--f-display);letter-spacing:-.075em;animation:introWord 3s var(--ease) both}
-.intro-note{position:absolute;left:10%;top:calc(58% + 24px);font-size:clamp(14px,1.4vw,18px);animation:introWord 3s var(--ease) both}
-.intro-running .hs-text{animation:heroBrandIn 3s var(--ease) both}
-.intro-running .hs-slide.on img{animation:photoPlaneIn 3s var(--ease) both}
+.intro-plane{position:absolute;inset:0;background:#181b1a;animation:openPlane 3.4s var(--ease) both}
+.intro-line{position:absolute;top:58%;left:10%;width:80%;height:1px;background:#cbd9d1;transform-origin:left;box-shadow:0 0 18px #b4c8bd80;animation:drawPlaneLine 3.4s var(--ease) both}
+.intro-word{position:absolute;left:10%;top:calc(58% - 1.5em);font:300 clamp(48px,8vw,116px)/1 var(--f-display);letter-spacing:-.075em;animation:introWord 3.4s var(--ease) both}
+.intro-note{position:absolute;left:10%;top:calc(58% + 24px);font-size:clamp(14px,1.4vw,18px);animation:introWord 3.4s var(--ease) both}
+.intro-running .hs-text{animation:heroBrandIn 3.4s var(--ease) both}
+.intro-running .hs-slide.on img{animation:photoPlaneIn 3.4s var(--ease) both}
 @keyframes drawPlaneLine{0%{transform:scaleX(0);opacity:0}18%{opacity:1}46%,60%{transform:scaleX(1);opacity:1}82%,100%{transform:translateX(110%) scaleX(1);opacity:0}}
 @keyframes openPlane{0%,52%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
-@keyframes introWord{0%,10%{opacity:0;transform:translateY(12px)}30%,54%{opacity:1;transform:none}72%,100%{opacity:0;transform:translateY(-8px)}}
+@keyframes introWord{0%{opacity:1;transform:none}58%{opacity:1;transform:none}80%,100%{opacity:0;transform:translateY(-8px)}}
 @keyframes heroBrandIn{0%,56%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:none}}
 @keyframes photoPlaneIn{0%,45%{transform:scale(1.09)}100%{transform:scale(1.02)}}
 .transition-mark{position:absolute;left:var(--gut);right:var(--gut);top:22%;font:300 20px/1.3 var(--f-display);letter-spacing:-.05em;opacity:.8}
@@ -598,9 +598,92 @@ body.intro-running{overflow:hidden}
 .text-cover>small{font-size:14px;color:#c6d3c9}
 body.gallery-open{overflow:hidden}
 @media(max-width:760px){.publication-card{grid-template-columns:1fr;gap:18px}.publication-cover{aspect-ratio:16/10}.text-cover{padding:24px}.text-cover>strong{font-size:clamp(26px,7vw,40px)}.text-cover>span{font-size:20px}.text-cover>small{font-size:14px}}
+/* Главная: четыре самостоятельных экрана. */
+body.home-mode{overflow:hidden}
+.home-deck{height:calc(100dvh - var(--head) - env(safe-area-inset-top,0px));overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior-y:contain;position:relative}
+.home-deck::-webkit-scrollbar{display:none}
+.home-panel{height:100%;min-height:0;position:relative;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;background:var(--bg)}
+.panel-scroll{height:100%;overflow:auto;scrollbar-width:thin;padding-bottom:72px;scroll-padding-bottom:72px}
+.panel-scroll:focus-visible{outline-offset:-4px}
+.home-panel .panel-content{opacity:.15;transform:translateY(32px);transition:opacity .85s ease,transform 1s var(--ease)}
+.home-panel.is-active .panel-content{opacity:1;transform:none}
+.home-panel:after{content:"";position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none;z-index:6}
+.home-panel.is-active:after{animation:panelLight .85s ease both}
+@keyframes panelLight{from{opacity:.7}to{opacity:0}}
+.home-panel .hs{height:100%;min-height:0}
+.home-panel .hs-text{bottom:clamp(125px,20vh,200px)}
+.home-panel .hs-cap{bottom:86px}
+.home-panel .hs-dots{bottom:88px}
+.home-panel .hs-down{bottom:28px;left:var(--gut);right:auto;transform:none;font-size:15px}
+.home-panel .featured-project{min-height:100%;padding-block:30px 12px;gap:clamp(24px,5vw,80px)}
+.home-panel .featured-visual{height:min(68vh,660px);aspect-ratio:auto}
+.home-panel .featured-project .editorial-heading{font-size:clamp(28px,3.8vw,54px)}
+.home-panel .featured-copy p{font-size:17px;margin:20px 0 24px}
+.home-panel .featured-meta{margin-top:24px}
+.home-panel .home-press{padding-block:28px 8px;min-height:100%;background:var(--bg)}
+.home-panel .press-heading{margin-bottom:24px}
+.home-panel .press-heading .editorial-heading{font-size:clamp(28px,3.8vw,52px)}
+.home-panel .section-kicker{margin-bottom:12px}
+.home-panel .publication-cover{height:clamp(130px,29vh,300px);aspect-ratio:auto}
+.home-panel .publication-name{margin:12px 0 6px;font-size:20px}
+.home-panel .publication-card h3{font-size:17px}
+.home-panel .publication-action{margin-top:10px}
+.home-panel .publication-archive{margin-top:24px}
+.home-panel .works{padding-block:28px 20px}
+.home-panel .works-head{margin-bottom:24px}
+.home-panel .works-head h2{font-size:clamp(30px,4vw,54px)}
+.home-panel .quote{padding-block:36px}
+.home-panel .foot{padding-block:22px}
+.deck-controls{position:fixed;right:var(--gut);bottom:max(15px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:6px;z-index:45;padding:5px;border:1px solid #ffffff40;border-radius:32px;background:#1a1d1be8;color:#f1f1eb;box-shadow:0 4px 24px #0002;backdrop-filter:blur(12px)}
+.deck-controls span{font-size:14px;padding-inline:12px;min-width:110px;text-align:center}
+.deck-controls button{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;transition:background .2s}
+.deck-controls button:hover{background:#ffffff20}
+.deck-controls button:disabled{opacity:.25;cursor:default}
+.deck-controls svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+.deck-controls :focus-visible{outline-color:#fff}
+body.menu-open .deck-controls{visibility:hidden}
+body.intro-pending{overflow:hidden}
+.intro-pending .brand-intro{display:grid}
+.intro-pending .intro-plane,.intro-pending .intro-word,.intro-pending .intro-line,.intro-pending .intro-note{animation:none}
+.intro-pending .intro-word,.intro-pending .intro-note{opacity:1}
+@media(max-width:760px){
+ .home-panel .hs-text{bottom:190px}
+ .home-panel .hs-cap{bottom:116px;left:var(--gut);max-width:calc(100% - var(--gut)*2)}
+ .home-panel .hs-dots{bottom:86px}
+ .home-panel .featured-project{display:flex;flex-direction:column;align-items:stretch;gap:20px;padding-top:20px}
+ .home-panel .featured-visual{height:28dvh;min-height:150px;flex-shrink:0}
+ .home-panel .featured-project .editorial-heading{font-size:clamp(26px,7vw,34px);max-width:20ch}
+ .home-panel .featured-copy p{font-size:16px;margin:14px 0 16px}
+ .home-panel .featured-meta{font-size:14px;margin-top:16px;padding-top:12px}
+ .home-panel .editorial-link{padding:9px 18px;font-size:16px}
+ .home-panel .home-press{padding-top:22px}
+ .home-panel .press-heading>p{font-size:16px;margin-top:12px}
+ .home-panel .publication-cards{gap:20px}
+ .home-panel .publication-card{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:start}
+ .home-panel .publication-cover{height:132px}
+ .home-panel .publication-name{font-size:17px;margin:0 0 6px}
+ .home-panel .publication-card h3{font-size:16px;line-height:1.35}
+ .home-panel .publication-action{font-size:14px;margin-top:8px}
+ .home-panel .text-cover{padding:12px 6px}
+ .home-panel .text-cover>span{font-size:13px}
+ .home-panel .text-cover>strong{font:500 14px/1.3 var(--f-body);letter-spacing:-.03em}
+ .home-panel .text-cover>small{font-size:12px}
+ .deck-controls{right:12px;bottom:max(12px,env(safe-area-inset-bottom));gap:0}
+ .deck-controls span{min-width:0;padding-inline:8px;font-size:13px}
+ .deck-controls button{width:36px;height:36px}
+ .home-panel .hs-down{max-width:125px;font-size:14px;text-align:left;bottom:25px}
+}
+@media(prefers-reduced-motion:reduce){
+ .intro-pending .brand-intro,.intro-running .brand-intro{display:grid!important}
+ .brand-intro *{animation:none!important}
+ .home-panel .panel-content{opacity:1;transform:none;transition:none}
+ .home-panel.is-active:after{animation:none}
+ .home-panel .hs-text,.home-panel .hs-slide.on img{animation:none!important}
+}
+
 </style>
 </head>
-<body>
+<body class="intro-pending">
 <div class="brand-intro" aria-hidden="true"><div class="intro-plane"></div><span class="intro-word">ON_Plane</span><span class="intro-line"></span><span class="intro-note">Архитектура личного пространства</span></div>
 
 
@@ -616,6 +699,7 @@ body.gallery-open{overflow:hidden}
 </header>
 
 <main id="view"></main>
+<noscript><style>.brand-intro{display:none!important}body.intro-pending{overflow:auto}</style>Для просмотра проектов включите JavaScript в браузере.</noscript>
 
 <div class="curtain" id="curtain" aria-hidden="true"><div class="transition-mark" aria-hidden="true">ON_Plane<span></span></div><div class="curtain-label" id="curtainLabel"></div></div>
 
@@ -624,6 +708,9 @@ body.gallery-open{overflow:hidden}
   <div class="lb-img"><button id="lbPrev" aria-label="Предыдущее фото">←</button><div id="lbHold"></div><button id="lbNext" aria-label="Следующее фото">→</button></div>
 </div>
 
+<script>
+setTimeout(()=>{if(document.body.matches(".intro-pending,.intro-running")){document.body.classList.remove("intro-pending","intro-running");document.querySelector("#view").inert=false;document.querySelector(".bar").inert=false}},10000);
+</script>
 <script>
 /* =====================================================================
    ДАННЫЕ САЙТА — всё, что нужно поменять, находится здесь.
@@ -975,7 +1062,7 @@ const $view=document.getElementById("view");
 const A=SITE.architect, C=SITE.contacts, P=SITE.projects;
 let stopHome=()=>{};
 
-document.getElementById("logo").innerHTML=`<span class="brand-word">ON<span class="brand-underscore">_</span>Plane</span><small>Бюро Марии Родионовской</small>`;
+document.getElementById("logo").innerHTML=`<span class="brand-word">ON<span class="brand-underscore">_</span>Plane</span>`;
 
 function footer(){
   return `<footer class="foot wrap"><span>© ${new Date().getFullYear()} ON_Plane · ${esc(A.name)}</span><a href="#contacts">${esc(C.email)}</a></footer>`;
@@ -1035,28 +1122,91 @@ function renderVintageStory(p,specs){
   </article>`;
 }
 
+function initHomeDeck(){
+  const deck=document.getElementById("homeDeck"), panels=[...deck.querySelectorAll(".home-panel")];
+  const prev=document.getElementById("sectionPrev"), next=document.getElementById("sectionNext"), label=document.getElementById("sectionLabel");
+  let active=-1, raf=0, lockedUntil=0, lastWheel=0;
+  function activate(i){
+    if(i===active)return;
+    active=i;
+    panels.forEach((p,k)=>p.classList.toggle("is-active",k===i));
+    label.textContent=panels[i].dataset.label;
+    prev.disabled=i===0;next.disabled=i===panels.length-1;
+    document.dispatchEvent(new Event("home-panel-change"));
+  }
+  function current(){return Math.max(0,Math.min(panels.length-1,Math.round(deck.scrollTop/deck.clientHeight)))}
+  function to(i,instant=false){
+    i=Math.max(0,Math.min(panels.length-1,i));
+    deck.scrollTo({top:panels[i].offsetTop,behavior:instant||reduceMotion?"instant":"smooth"});
+    if(instant||reduceMotion)activate(i);
+  }
+  function onScroll(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>activate(current()))}
+  function canScroll(el,dir){return el && (dir>0?el.scrollTop+el.clientHeight<el.scrollHeight-2:el.scrollTop>2)}
+  function blocked(){return document.body.matches(".intro-running,.intro-pending,.menu-open,.gallery-open")}
+  function wheel(e){
+    if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY||blocked())return;
+    const now=performance.now(), quiet=now-lastWheel>180;lastWheel=now;
+    const inner=e.target.closest(".panel-scroll"), dir=Math.sign(e.deltaY);
+    if(now<lockedUntil || (!quiet && lockedUntil)){e.preventDefault();return}
+    lockedUntil=0;
+    if(canScroll(inner,dir))return;
+    e.preventDefault();
+    if(Math.abs(e.deltaY)<3)return;
+    lockedUntil=now+750;
+    to(current()+dir);
+  }
+  function keys(e){
+    if(blocked()||e.altKey||e.ctrlKey||e.metaKey||e.target.closest("input,textarea,select,[contenteditable=true]"))return;
+    const dir=({ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1})[e.key];
+    if(!dir && !["Home","End"].includes(e.key))return;
+    if(e.target.closest("button,summary") && ["Home","End"].includes(e.key))return;
+    e.preventDefault();
+    const inner=panels[current()].querySelector(".panel-scroll");
+    if(dir && canScroll(inner,dir)){inner.scrollBy({top:dir*(e.key.startsWith("Page")?inner.clientHeight*.8:90),behavior:reduceMotion?"instant":"smooth"});return}
+    if(e.repeat)return;
+    to(e.key==="Home"?0:e.key==="End"?panels.length-1:current()+dir);
+  }
+  const down=()=>to(current()+1), up=()=>to(current()-1);
+  function repeatLink(e){
+    const a=e.target.closest('a[href="#home"],a[href="#publications"]');
+    if(!a||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||location.hash!==a.getAttribute("href"))return;
+    e.preventDefault();to(location.hash==="#publications"?2:0);
+  }
+  next.addEventListener("click",down);prev.addEventListener("click",up);
+  document.getElementById("hsDown").addEventListener("click",down);
+  deck.addEventListener("scroll",onScroll,{passive:true});
+  deck.addEventListener("wheel",wheel,{passive:false});
+  document.addEventListener("keydown",keys);
+  document.addEventListener("click",repeatLink);
+  const onResize=()=>to(Math.max(0,active),true);
+  addEventListener("resize",onResize);
+  activate(location.hash==="#publications"?2:0);
+  to(active,true);
+  return ()=>{cancelAnimationFrame(raf);deck.removeEventListener("scroll",onScroll);deck.removeEventListener("wheel",wheel);document.removeEventListener("keydown",keys);document.removeEventListener("click",repeatLink);removeEventListener("resize",onResize)};
+}
+
 function renderHome(){
   const hero=(SITE.hero&&SITE.hero.length?SITE.hero:P.map(p=>({image:p.cover,project:p.slug})))
     .map(h=>({...h,p:P.find(x=>x.slug===h.project)})).filter(h=>h.p);
   let view="grid"; try{view=localStorage.getItem("view")||"grid"}catch(e){}
   $view.innerHTML=`
-  <section class="hs" id="hs" aria-label="ON_Plane — избранные проекты">
+  <div class="home-deck" id="homeDeck" aria-label="Разделы главной страницы">
+  <div class="home-panel" data-label="Главная"><section class="hs panel-content" id="hs" aria-label="ON_Plane — избранные проекты">
     
     ${hero.map((h,i)=>`<div class="hs-slide${i===0?" on":""}"><img src="${esc(h.image)}" data-ph="${phCover(h.p)}" alt="${esc(h.p.title)}" ${i>1?'loading="lazy"':""}></div>`).join("")}
     <div class="hs-shade"></div>
     <div class="hs-text wrap">
-      <div class="hero-eyebrow rv" style="--i:1">Архитектурное бюро Марии Родионовской</div>
       <h1 class="hero-brand rv" style="--i:2">ON<span class="brand-underscore">_</span>Plane</h1>
-      <div class="hero-baseline rv" style="--i:3"><p>${esc(A.tagline)}</p><span>Частные интерьеры · Москва</span></div>
     </div>
     <a class="hs-cap" id="hsCap" href="#p-${hero[0]?.p.slug||""}"><span class="mono" id="hsNum"></span><span id="hsTitle"></span><span aria-hidden="true">→</span></a>
     <div class="hs-dots" id="hsDots">${hero.map((h,i)=>`<button type="button" aria-label="Проект ${i+1}"><i></i></button>`).join("")}</div>
     <button class="hs-down" id="hsDown" type="button">Смотреть проекты</button>
-    <div class="hero-tools"><button id="introReplay" type="button">Заставка</button><button id="heroPause" type="button" aria-pressed="false">Пауза слайд-шоу</button></div>
   </section>
 
-  ${renderFeaturedProject()}
-  ${renderPublications()}
+  </div>
+  <div class="home-panel" data-label="В фокусе"><div class="panel-scroll" tabindex="0" role="region" aria-label="Проект в фокусе"><div class="panel-content">${renderFeaturedProject()}</div></div></div>
+  <div class="home-panel" data-label="Публикации"><div class="panel-scroll" tabindex="0" role="region" aria-label="Публикации"><div class="panel-content">${renderPublications()}</div></div></div>
+  <div class="home-panel" data-label="Все проекты"><div class="panel-scroll" tabindex="0" role="region" aria-label="Все проекты"><div class="panel-content">
   <section class="works wrap" id="works">
     <div class="works-head">
       <h2>Проекты</h2>
@@ -1083,8 +1233,10 @@ function renderHome(){
     <p>«${esc(A.quote||A.bio[0])}»</p>
     <a href="#about">${esc(A.name)} — об архитекторе <span aria-hidden="true">→</span></a>
   </section>
-  <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
-  ${footer()}`;
+  ${footer()}
+  </div></div></div></div>
+  <nav class="deck-controls" aria-label="Переключение экранов"><span id="sectionLabel" aria-live="polite"></span><button type="button" id="sectionPrev" aria-label="Предыдущий экран"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 12 6-6 6 6"/></svg></button><button type="button" id="sectionNext" aria-label="Следующий экран"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 8 6 6 6-6"/></svg></button></nav>
+  <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>`;
 
   /* обложка: медленная смена фото */
   const slides=[...$view.querySelectorAll(".hs-slide")], dots=[...document.getElementById("hsDots").children];
@@ -1098,15 +1250,17 @@ function renderHome(){
     dots.forEach((d,k)=>{d.classList.toggle("on",k===cur); d.style.setProperty("--dur",DUR+"ms")});
     const nx=slides[(cur+1)%slides.length]?.querySelector("img"); if(nx) nx.loading="eager";
   }
-  let paused=reduceMotion;
-  function play(){clearInterval(timer); if(slides.length>1 && !paused && !document.hidden && !document.body.classList.contains("intro-running")) timer=setInterval(()=>show(cur+1),DUR)}
+  const hs=document.getElementById("hs");
+  let focused=false, hovered=false;
+  function play(){clearInterval(timer); if(slides.length>1 && !reduceMotion && !focused && !hovered && hs.closest(".home-panel").classList.contains("is-active") && !document.hidden && !document.body.matches(".intro-running,.intro-pending")) timer=setInterval(()=>show(cur+1),DUR)}
   dots.forEach((d,k)=>d.addEventListener("click",()=>{show(k);play()}));
-  document.getElementById("hsDown").addEventListener("click",()=>document.getElementById("featuredProject").scrollIntoView({behavior:reduceMotion?"auto":"smooth"}));
   cur=0; show(0); slides[0].classList.remove("was");
-  const hs=document.getElementById("hs"), pause=document.getElementById("heroPause");
-  function syncPause(){pause.textContent=paused?"Продолжить слайд-шоу":"Пауза слайд-шоу";pause.setAttribute("aria-pressed",String(paused));hs.classList.toggle("is-paused",paused)}
-  pause.addEventListener("click",()=>{paused=!paused;syncPause();play()});syncPause();
-  document.getElementById("introReplay").addEventListener("click",runBrandIntro);
+  hs.addEventListener("focusin",()=>{focused=true;play()});
+  hs.addEventListener("focusout",()=>{focused=false;play()});
+  hs.addEventListener("mouseenter",()=>{hovered=true;play()});
+  hs.addEventListener("mouseleave",()=>{hovered=false;play()});
+  document.addEventListener("home-panel-change",play);
+  const stopDeck=initHomeDeck();
   const introStart=()=>clearInterval(timer);
   document.addEventListener("brand-intro-start",introStart);
   document.addEventListener("brand-intro-end",play);
@@ -1135,7 +1289,7 @@ function renderHome(){
     });
   }
   revealIn($view);
-  stopHome=()=>{clearInterval(timer);document.removeEventListener("brand-intro-start",introStart);document.removeEventListener("brand-intro-end",play);document.removeEventListener("visibilitychange",visibility);cancelAnimationFrame(raf);raf=0};
+  stopHome=()=>{stopDeck();document.removeEventListener("home-panel-change",play);clearInterval(timer);document.removeEventListener("brand-intro-start",introStart);document.removeEventListener("brand-intro-end",play);document.removeEventListener("visibilitychange",visibility);cancelAnimationFrame(raf);raf=0};
 }
 
 function renderProject(p){
@@ -1323,8 +1477,8 @@ function route(){
 function paint(r){
   if(lb.classList.contains("open"))closeLb();
   stopHome(); stopHome=()=>{}; window.__ps=null;
+  document.body.classList.toggle("home-mode",r.key==="home"||r.key==="publications");
   r.render(); scrollTo(0,0);
-  if(r.key==="publications")document.getElementById("publications").scrollIntoView({behavior:"auto"});
   document.querySelectorAll("[data-nav]").forEach(a=>{if(a.dataset.nav===r.nav)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   document.title=r.key==="home"?`ON_Plane — архитектурное бюро Марии Родионовской`:`${r.label} — ON_Plane`;
 }
@@ -1385,29 +1539,41 @@ addEventListener("keydown",e=>{
   if(e.key==="Tab"){const controls=[document.getElementById("lbClose"),document.getElementById("lbPrev"),document.getElementById("lbNext")];const current=controls.indexOf(document.activeElement);e.preventDefault();controls[(current+(e.shiftKey?-1:1)+controls.length)%controls.length].focus()}
 });
 
-/* Полноэкранное вступление при открытии документа, без повторов при навигации. */
-let brandIntroTimer;
+/* Вступление видно с первого кадра; движение начинается в видимой вкладке. */
+let brandIntroTimer, introStarted=false;
 function finishBrandIntro(){
   clearTimeout(brandIntroTimer);
-  document.body.classList.remove("intro-running");
+  document.body.classList.remove("intro-running","intro-pending");
   $view.inert=false;
   document.querySelector(".bar").inert=false;
   document.dispatchEvent(new Event("brand-intro-end"));
 }
 function runBrandIntro(){
-  if(reduceMotion)return;
+  if(document.hidden){document.addEventListener("visibilitychange",startWhenVisible);return}
+  if(introStarted)return;
+  introStarted=true;
   clearTimeout(brandIntroTimer);
-  document.body.classList.remove("intro-running");
-  void document.querySelector(".brand-intro").offsetWidth;
+  document.body.classList.remove("intro-pending");
   document.body.classList.add("intro-running");
   $view.inert=true;
   document.querySelector(".bar").inert=true;
   document.dispatchEvent(new Event("brand-intro-start"));
-  brandIntroTimer=setTimeout(finishBrandIntro,3000);
+  brandIntroTimer=setTimeout(finishBrandIntro,reduceMotion?1200:3400);
 }
-addEventListener("keydown",e=>{if(e.key==="Escape" && document.body.classList.contains("intro-running"))finishBrandIntro()});
-runBrandIntro();
+function startWhenVisible(){
+  if(document.hidden)return;
+  document.removeEventListener("visibilitychange",startWhenVisible);
+  requestAnimationFrame(()=>requestAnimationFrame(runBrandIntro));
+}
+addEventListener("keydown",e=>{if(e.key==="Escape" && document.body.matches(".intro-running,.intro-pending")){introStarted=true;finishBrandIntro()}});
 go();
+$view.inert=true;
+document.querySelector(".bar").inert=true;
+Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,1500))]).finally(()=>{
+  document.addEventListener("visibilitychange",startWhenVisible);
+  startWhenVisible();
+});
+addEventListener("pageshow",e=>{if(e.persisted){introStarted=false;document.body.classList.add("intro-pending");document.addEventListener("visibilitychange",startWhenVisible);startWhenVisible()}});
 </script>
 
 </body>
