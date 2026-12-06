@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Мария Родионовская — архитектор</title>
+<title>ON_Plane — архитектурное бюро Марии Родионовской</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500&family=Commissioner:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
@@ -458,6 +458,145 @@ h1,h2,h3,.t,.lead,.stage-cap h2,.next h3,.pt,.bigmail a{overflow-wrap:break-word
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}
 }
+
+/* ON_Plane: brand, opening motion and editorial project */
+.brand-word{text-transform:none;font-size:23px;letter-spacing:-.06em;line-height:1.15}
+.brand-underscore{display:inline-block;color:inherit;transform-origin:left bottom}
+.logo small{font-family:var(--f-body);font-size:12px;letter-spacing:0;text-transform:none;margin-top:3px}
+.logo:hover .brand-underscore{animation:brandTick .7s var(--ease)}
+@keyframes brandTick{50%{transform:scaleX(1.45)}}
+.hs-text{bottom:clamp(115px,15vh,170px)}
+.hero-eyebrow{font-size:clamp(14px,1.4vw,18px);letter-spacing:.01em}
+.hs-text .hero-brand{font-size:clamp(64px,12.7vw,196px);letter-spacing:-.075em;line-height:1.12;white-space:nowrap;hyphens:none;margin:12px 0 15px}
+.hero-baseline{display:flex;justify-content:space-between;align-items:end;gap:24px;padding-top:16px;border-top:1px solid #ffffff59}
+.hero-baseline p{margin:0;max-width:36ch;font-size:clamp(16px,1.6vw,22px)}
+.hero-baseline>span{font-size:14px;white-space:nowrap;opacity:.8}
+.hs-shade{background:linear-gradient(180deg,#0c0d0e30 0%,#0c0d0e05 24%,#0c0d0e38 48%,#0c0d0ec9 100%)}
+.hero-tools{position:absolute;top:24px;right:var(--gut);z-index:5;display:flex;gap:8px}
+.hero-tools button{border:1px solid #ffffff80;border-radius:30px;background:#14151666;color:#fff;padding:7px 13px;font-size:14px;backdrop-filter:blur(8px)}
+.hero-tools button:hover{background:#141516b3}
+.hs-down{font-size:14px;border-bottom:1px solid #ffffff70;padding-bottom:3px}
+.hs.is-paused .hs-dots i::after,.hs.is-paused .hs-slide img{animation-play-state:paused}
+.brand-intro{display:none;position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden;color:#f0f0eb}
+.intro-running .brand-intro{display:grid;place-items:center}
+.intro-plane{position:absolute;inset:0;background:#181b1a;animation:openPlane 2.2s var(--ease) both}
+.intro-line{position:absolute;top:58%;left:10%;width:80%;height:1px;background:#cbd9d1;transform-origin:left;box-shadow:0 0 18px #b4c8bd80;animation:drawPlaneLine 2.2s var(--ease) both}
+.intro-word{position:absolute;left:10%;top:calc(58% - 1.5em);font:300 clamp(48px,8vw,116px)/1 var(--f-display);letter-spacing:-.075em;animation:introWord 2.2s var(--ease) both}
+.intro-note{position:absolute;left:10%;top:calc(58% + 24px);font-size:clamp(14px,1.4vw,18px);animation:introWord 2.2s var(--ease) both}
+.intro-running .hs-text{animation:heroBrandIn 2.2s var(--ease) both}
+.intro-running .hs-slide.on img{animation:photoPlaneIn 2.2s var(--ease) both}
+@keyframes drawPlaneLine{0%{transform:scaleX(0);opacity:0}18%{opacity:1}46%,60%{transform:scaleX(1);opacity:1}82%,100%{transform:translateX(110%) scaleX(1);opacity:0}}
+@keyframes openPlane{0%,52%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
+@keyframes introWord{0%,10%{opacity:0;transform:translateY(12px)}30%,54%{opacity:1;transform:none}72%,100%{opacity:0;transform:translateY(-8px)}}
+@keyframes heroBrandIn{0%,56%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:none}}
+@keyframes photoPlaneIn{0%,45%{transform:scale(1.09)}100%{transform:scale(1.02)}}
+.transition-mark{position:absolute;left:var(--gut);right:var(--gut);top:22%;font:300 20px/1.3 var(--f-display);letter-spacing:-.05em;opacity:.8}
+.transition-mark span{display:block;height:1px;background:currentColor;margin-top:20px;transform:scaleX(0);transform-origin:left;transition:transform .65s var(--ease)}
+.curtain.in .transition-mark span{transform:scaleX(1)}
+.curtain.out .transition-mark span{transform:scaleX(0);transform-origin:right}
+.curtain{transform:translateX(-101%)}
+.curtain.in{transform:translateX(0);transition:transform .55s var(--ease)}
+.curtain.out{transform:translateX(101%);transition:transform .6s var(--ease)}
+.curtain-label{max-width:24ch}
+.section-kicker{display:block;margin:0 0 20px;font-size:14px;color:var(--muted);letter-spacing:.025em}
+.editorial-heading{font:300 clamp(30px,4.2vw,64px)/1.13 var(--f-display);letter-spacing:-.045em;margin:0;text-wrap:balance}
+.editorial-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:13px 22px;border:1px solid var(--ink);border-radius:999px;font-size:16px;transition:background .3s,color .3s}
+.editorial-link:hover{background:var(--ink);color:var(--bg)}
+.featured-project{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,6vw,100px);padding-block:clamp(64px,9vw,140px);align-items:center}
+.featured-visual{display:block;position:relative;text-decoration:none;overflow:hidden;aspect-ratio:4/5;background:var(--surface)}
+.featured-visual img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.featured-visual:hover img{transform:scale(1.04)}
+.featured-visual span{position:absolute;bottom:22px;left:22px;right:22px;color:white;font-size:14px;text-shadow:0 1px 8px #000}
+.featured-visual:after{content:"";position:absolute;inset:60% 0 0;background:linear-gradient(transparent,#0006);pointer-events:none}
+.featured-visual span{z-index:1}
+.featured-copy p{font-size:18px;max-width:39ch;margin:26px 0 32px}
+.featured-meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.home-press{padding-block:clamp(48px,6vw,90px);background:var(--surface);scroll-margin-top:calc(var(--head) + 22px)}
+.press-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}
+.press-heading>p{max-width:29ch;color:var(--muted);margin:0;font-size:16px}
+.publication-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,36px)}
+.publication-card{text-decoration:none;display:block;min-width:0}
+.publication-cover{overflow:hidden;aspect-ratio:4/3;background:var(--bg)}
+.publication-cover img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.publication-card:hover img{transform:scale(1.045)}
+.publication-name{font-family:var(--f-display);font-size:20px;letter-spacing:-.03em;display:block;margin:20px 0 9px}
+.publication-card h3{margin:0;font-weight:400;font-size:18px;line-height:1.4;max-width:34ch}
+.publication-card .publication-action{display:inline-block;font-size:14px;color:var(--muted);margin-top:16px;border-bottom:1px solid var(--line)}
+.publication-card:hover .publication-action{color:var(--ink);border-color:var(--ink)}
+.publication-archive{margin-top:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.publication-archive summary{cursor:pointer;list-style:none;padding:22px 40px 22px 0;font-size:16px;position:relative}
+.publication-archive summary::-webkit-details-marker{display:none}
+.publication-archive summary:after{content:"+";position:absolute;right:4px;top:16px;font-size:26px;font-weight:300}
+.publication-archive[open] summary:after{content:"−"}
+.publication-list{list-style:none;margin:0;padding:0 0 18px}
+.publication-list a{display:grid;grid-template-columns:160px minmax(0,1fr) 160px;gap:24px;text-decoration:none;padding:18px 0;border-top:1px solid var(--line);align-items:baseline}
+.publication-list a:hover{color:var(--accent)}
+.publication-list .publication-kind{font-size:14px;color:var(--muted);text-align:right}
+.story-intro{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(28px,5vw,90px);padding-block:clamp(48px,7vw,110px)}
+.story-intro .specs{position:static}
+.story-intro h2{font:300 clamp(26px,3vw,44px)/1.2 var(--f-display);letter-spacing:-.035em;margin:0 0 24px;text-wrap:balance}
+.story-intro p{max-width:55ch;margin:0;font-size:18px}
+.story-chapter{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,7vw,110px);align-items:center;padding-bottom:clamp(60px,8vw,130px)}
+.story-copy{max-width:52ch}
+.story-copy h2{font:300 clamp(26px,3.2vw,48px)/1.14 var(--f-display);letter-spacing:-.035em;margin:0 0 26px;text-wrap:balance}
+.story-copy p{margin:0 0 20px;font-size:17px}
+.story-image{margin:0;min-width:0}
+.story-image button{display:block;width:100%;overflow:hidden;cursor:zoom-in}
+.story-image img{width:100%;height:auto;transition:transform 1s var(--ease)}
+.story-image button:hover img{transform:scale(1.025)}
+.story-image figcaption{font-size:14px;color:var(--muted);margin-top:12px}
+.story-chapter.reverse .story-image{order:2}
+.story-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,48px);align-items:start;padding-bottom:clamp(60px,8vw,130px)}
+.story-pair .story-image:nth-child(2){margin-top:clamp(35px,8vw,130px)}
+.story-pair img{aspect-ratio:3/4;object-fit:cover}
+.story-materials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:34px;border-top:1px solid var(--line);padding-top:22px}
+.story-materials dt{font-size:16px;margin-bottom:8px}
+.story-materials dd{margin:0;color:var(--muted);font-size:15px}
+.story-end{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,7vw,110px);padding-block:40px clamp(60px,8vw,130px);border-top:1px solid var(--line)}
+.story-end .press{margin-top:0;max-width:none}
+.story-end .press h2{font-size:16px;margin-bottom:20px}
+.story-end h3{font:300 clamp(24px,2.5vw,36px)/1.2 var(--f-display);letter-spacing:-.025em;margin:0 0 18px}
+.story-end p{max-width:42ch;margin:0 0 24px}
+.story-intro .specs dt{font-size:13px;letter-spacing:0}
+.story-end .press .pn{font-size:14px}
+.story-end .press .pk{font-size:14px}
+@media(max-width:900px){
+ .featured-project{gap:32px}.featured-project .editorial-heading{font-size:clamp(30px,4.1vw,48px)}
+ .hero-baseline>span{display:none}.hs-text .hero-brand{font-size:14vw}
+ .publication-list a{grid-template-columns:110px 1fr}.publication-list .publication-kind{grid-column:2;text-align:left}
+ .story-intro{grid-template-columns:1fr 1.3fr}.story-chapter{gap:32px}
+ .story-materials{grid-template-columns:1fr;gap:16px}
+}
+@media(max-width:760px){
+ .logo .brand-word{font-size:21px}.logo small{display:block;font-size:11px}
+ .hero-tools{top:18px;gap:6px}.hero-tools button{font-size:13px;padding:7px 11px}
+ .hero-eyebrow{max-width:26ch;font-size:14px}.hs-text{bottom:128px}
+ .hs-text .hero-brand{font-size:15vw;letter-spacing:-.065em;margin:16px 0}
+ .hero-baseline{padding-top:13px}.hero-baseline p{font-size:16px;max-width:29ch}
+ .hs-cap{bottom:64px}.hs-down{bottom:23px}.hs-dots button{width:27px}
+ .featured-project{grid-template-columns:1fr;padding-block:54px}.featured-visual{aspect-ratio:4/3}
+ .featured-copy p{margin:22px 0 26px}.featured-project .editorial-heading{font-size:clamp(30px,7vw,48px)}
+ .section-kicker{margin-bottom:16px}.featured-meta{margin-top:26px}
+ .press-heading{display:block}.press-heading>p{margin-top:18px;max-width:38ch}
+ .publication-cards{grid-template-columns:1fr;gap:34px}.publication-card{display:grid;grid-template-columns:1fr 1.2fr;gap:18px;align-items:start}
+ .publication-cover{aspect-ratio:3/4}.publication-name{margin:0 0 10px;font-size:19px}.publication-card h3{font-size:16px}.publication-card .publication-action{margin-top:12px}
+ .publication-list a{grid-template-columns:1fr;gap:6px}.publication-list .publication-kind{grid-column:1}
+ .story-intro,.story-chapter,.story-end{grid-template-columns:1fr;gap:32px}.story-intro .specs{order:2}
+ .story-chapter.reverse .story-image{order:0}.story-copy{max-width:none}
+ .story-pair{gap:16px}.story-pair .story-image:nth-child(2){margin-top:45px}.story-pair figcaption{font-size:13px}
+ .story-end{padding-top:30px}.story-materials{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+}
+@media(max-width:380px){.hero-tools button{font-size:12px}.story-pair{grid-template-columns:1fr}.story-pair .story-image:nth-child(2){margin-top:12px}.story-materials{grid-template-columns:1fr}.publication-card{grid-template-columns:1fr}.publication-cover{aspect-ratio:4/3}}
+@media(prefers-reduced-motion:reduce){.brand-intro,#introReplay{display:none!important}.intro-running .hs-text{opacity:1;transform:none}.hs-dots .on i:after{transform:scaleX(1)}}
+
+
+.editorial-heading,.story-copy h2,.story-intro h2,.publication-card h3,.story-end h3{hyphens:none;-webkit-hyphens:none}
+.text-cover{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,2.4vw,36px);background:#253d36;color:#edf1e9}
+.text-cover>span{font:300 20px/1 var(--f-display);letter-spacing:-.05em}
+.text-cover>strong{font:300 clamp(23px,2.8vw,40px)/1.2 var(--f-display);letter-spacing:-.04em}
+.text-cover>small{font-size:14px;color:#c6d3c9}
+body.gallery-open{overflow:hidden}
+@media(max-width:760px){.publication-card{grid-template-columns:1fr;gap:18px}.publication-cover{aspect-ratio:16/10}.text-cover{padding:24px}.text-cover>strong{font-size:clamp(26px,7vw,40px)}.text-cover>span{font-size:20px}.text-cover>small{font-size:14px}}
 </style>
 </head>
 <body>
@@ -468,16 +607,17 @@ h1,h2,h3,.t,.lead,.stage-cap h2,.next h3,.pt,.bigmail a{overflow-wrap:break-word
   <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
   <nav class="nav" id="nav" aria-label="Разделы">
     <a href="#home" data-nav="home">Проекты</a>
-    <a href="#about" data-nav="about">Об архитекторе</a>
+    <a href="#publications" data-nav="publications">Публикации</a>
+    <a href="#about" data-nav="about">О бюро</a>
     <a href="#contacts" data-nav="contacts">Контакты</a>
   </nav>
 </header>
 
 <main id="view"></main>
 
-<div class="curtain" id="curtain" aria-hidden="true"><div class="curtain-label" id="curtainLabel"></div></div>
+<div class="curtain" id="curtain" aria-hidden="true"><div class="transition-mark" aria-hidden="true">ON_Plane<span></span></div><div class="curtain-label" id="curtainLabel"></div></div>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр фотографий">
+<div class="lb" id="lb" inert role="dialog" aria-modal="true" aria-label="Просмотр фотографий">
   <div class="lb-top"><span id="lbCount"></span><button id="lbClose">Закрыть</button></div>
   <div class="lb-img"><button id="lbPrev" aria-label="Предыдущее фото">←</button><div id="lbHold"></div><button id="lbNext" aria-label="Следующее фото">→</button></div>
 </div>
@@ -489,6 +629,7 @@ h1,h2,h3,.t,.lead,.stage-cap h2,.next h3,.pt,.bigmail a{overflow-wrap:break-word
    Пока поле пустое, показывается чертёж-заглушка.
    ===================================================================== */
 const SITE = {
+  brand: "ON_Plane",
   architect: {
     name: "Мария Родионовская",
     role: "Архитектор, руководитель архитектурного бюро ON_Plane",
@@ -546,8 +687,8 @@ const SITE = {
 
   /* фото для большой обложки на главной: image — путь к фото, project — slug проекта */
   hero: [
-    { image: "images/moskvorechye/01.jpg", project: "moskvorechye" },
     { image: "images/domashny/01.jpg", project: "domashny" },
+    { image: "images/moskvorechye/01.jpg", project: "moskvorechye" },
     { image: "images/rozhdestvensky/01.jpg", project: "rozhdestvensky" },
     { image: "images/shabolovka/01.jpg", project: "shabolovka" }
   ],
@@ -832,10 +973,64 @@ const $view=document.getElementById("view");
 const A=SITE.architect, C=SITE.contacts, P=SITE.projects;
 let stopHome=()=>{};
 
-document.getElementById("logo").innerHTML=`${esc(A.name)}<small>Архитектор · ${esc(A.city)}</small>`;
+document.getElementById("logo").innerHTML=`<span class="brand-word">ON<span class="brand-underscore">_</span>Plane</span><small>Бюро Марии Родионовской</small>`;
 
 function footer(){
-  return `<footer class="foot wrap"><span>© ${new Date().getFullYear()} ${esc(A.name)}</span><a href="#contacts">${esc(C.email)}</a></footer>`;
+  return `<footer class="foot wrap"><span>© ${new Date().getFullYear()} ON_Plane · ${esc(A.name)}</span><a href="#contacts">${esc(C.email)}</a></footer>`;
+}
+
+function renderFeaturedProject(){
+  const p=P.find(p=>p.slug==="domashny");
+  return `<section class="featured-project wrap" id="featuredProject" aria-labelledby="featuredHeading">
+    <a class="featured-visual reveal" href="#p-domashny" aria-label="Открыть проект «Квартира с винтажной мебелью»" data-cursor="Смотреть"><img src="${esc(p.cover)}" alt="Синие винтажные кресла и семейный буфет в светлом интерьере" loading="lazy"><span>ЖК «Домашний» · Москва · ${esc(p.year)}</span></a>
+    <div class="featured-copy reveal"><span class="section-kicker">Проект в фокусе</span><h2 class="editorial-heading" id="featuredHeading">Квартира с винтажной мебелью</h2><p>Семейный буфет, кресла Amanta и мозаика с завода ЗиЛ. Интерьер, в котором у каждой вещи есть прошлое — и место в новой истории.</p><a class="editorial-link" href="#p-domashny">История проекта</a><div class="featured-meta"><span>Для семьи с ребёнком</span><span>Реализован</span><span>Винтаж и натуральные материалы</span></div></div>
+  </section>`;
+}
+
+function allPublications(){
+  const seen=new Set();
+  return P.flatMap(p=>(p.press||[]).map(x=>({...x,project:p}))).filter(x=>{if(seen.has(x.url))return false;seen.add(x.url);return true});
+}
+
+function renderPublications(){
+  const all=allPublications();
+  const featured=all.filter(x=>x.kind.includes("журнал")||x.kind.startsWith("Журнал"));
+  return `<section class="home-press wrap" id="publications" aria-labelledby="publicationsHeading">
+    <div class="press-heading"><div><span class="section-kicker">Взгляд со стороны</span><h2 class="editorial-heading" id="publicationsHeading">Проекты в публикациях</h2></div><p>Истории интерьеров ON_Plane на страницах изданий о дизайне.</p></div>
+    <div class="publication-cards">${featured.map(x=>`<a class="publication-card" href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${esc(x.name)}: ${esc(x.title)} — открыть в новой вкладке">${x.project.slug==="meshcherskoe"?`<div class="publication-cover text-cover"><span>ON_Plane</span><strong>Дом<br>«Мещерское»</strong><small>В публикации INMYROOM</small></div>`:`<div class="publication-cover"><img src="${esc(x.project.cover)}" alt="${esc(x.project.title)}" loading="lazy"></div>`}<div><span class="publication-name">${esc(x.name)}</span><h3>${esc(x.title)}</h3><span class="publication-action">Читать публикацию</span></div></a>`).join("")}</div>
+    <details class="publication-archive"><summary>Все публикации и портфолио · ${all.length}</summary><ul class="publication-list">${all.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener"><span>${esc(x.name)}</span><span>${esc(x.title)}</span><span class="publication-kind">${x.kind.includes("Портфолио")?"Портфолио проекта":"Статья об интерьере"}</span></a></li>`).join("")}</ul></details>
+  </section>`;
+}
+
+function storyImage(src,caption){
+  return `<figure class="story-image"><button type="button" data-story-image="${esc(src)}" aria-label="Открыть фотографию: ${esc(caption)}"><img src="${esc(src)}" alt="${esc(caption)}" loading="lazy"></button><figcaption>${esc(caption)}</figcaption></figure>`;
+}
+
+function renderVintageStory(p,specs){
+  return `<article class="vintage-story" aria-label="История проекта: квартира с винтажной мебелью">
+    <section class="story-intro wrap"><dl class="specs">${specs.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl><div><span class="section-kicker">ON_Plane · история одного интерьера</span><h2>Дом, в котором вещи хранят истории</h2><p>Задача — создать для молодой семьи с ребёнком живой, удобный интерьер, в котором семейные предметы и винтажные находки станут частью повседневной жизни.</p></div></section>
+    <section class="story-chapter wrap">
+      ${storyImage("images/domashny/08.jpg","Семейный буфет на фоне светлых стен с молдингами")}
+      <div class="story-copy"><span class="section-kicker">Отправная точка</span><h2>Начать с личного</h2><p>${esc(p.text[0])}</p><p>${esc(p.text[1])}</p></div>
+    </section>
+    <section class="story-chapter reverse wrap">
+      ${storyImage("images/domashny/09.jpg","Кухня-столовая: белые фасады, тёплое дерево и светлый камень")}
+      <div class="story-copy"><span class="section-kicker">Композиция и материалы</span><h2>Собрать разные эпохи</h2><p>${esc(p.text[2])}</p><p>${esc(p.text[3])}</p><dl class="story-materials"><div><dt>Основа</dt><dd>Светлые стены и дубовый паркет</dd></div><div><dt>Фактура</dt><dd>Орех, камень и терраццо</dd></div><div><dt>Акценты</dt><dd>Цветной бархат и живопись</dd></div></dl></div>
+    </section>
+    <div class="story-pair wrap">
+      ${storyImage("images/domashny/02.jpg","Гостиная: винтажная мебель и цветовые акценты")}
+      ${storyImage("images/domashny/14.jpg","Прихожая: деревянная ниша с мягкой скамьёй")}
+    </div>
+    <section class="story-chapter wrap">
+      ${storyImage("images/domashny/23.jpg","Спальня с мягким изголовьем цвета шалфея")}
+      <div class="story-copy"><span class="section-kicker">Личное пространство</span><h2>Своя история в каждой комнате</h2><p>${esc(p.text[4])}</p><p>Общая палитра и повторяющиеся материалы связывают комнаты. При этом у каждого пространства остаются собственные цвет, свет и настроение.</p></div>
+    </section>
+    <div class="story-pair wrap">
+      ${storyImage("images/domashny/17.jpg","Малая гостиная с винтажным радиоприёмником")}
+      ${storyImage("images/domashny/25.jpg","Детская: растительные мотивы и кровать-домик")}
+    </div>
+    <section class="story-end wrap"><div class="press"><h2>Этот проект в публикациях</h2><ul>${p.press.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener"><span class="pn">${esc(x.name)}</span><span class="pt">${esc(x.title)}</span><span class="pk">${esc(x.kind)}</span></a></li>`).join("")}</ul></div><div><span class="section-kicker">Ваш будущий интерьер</span><h3>Какие вещи рассказывают вашу историю?</h3><p>Расскажите о своём пространстве и о том, что хотите в нём сохранить. С этого может начаться новый проект.</p><a class="editorial-link" href="#contacts">Обсудить проект</a></div></section>
+  </article>`;
 }
 
 function renderHome(){
@@ -843,19 +1038,23 @@ function renderHome(){
     .map(h=>({...h,p:P.find(x=>x.slug===h.project)})).filter(h=>h.p);
   let view="grid"; try{view=localStorage.getItem("view")||"grid"}catch(e){}
   $view.innerHTML=`
-  <section class="hs" id="hs" aria-label="Избранные проекты">
+  <section class="hs" id="hs" aria-label="ON_Plane — избранные проекты">
+    <div class="brand-intro" aria-hidden="true"><div class="intro-plane"></div><span class="intro-word">ON_Plane</span><span class="intro-line"></span><span class="intro-note">Архитектура личного пространства</span></div>
     ${hero.map((h,i)=>`<div class="hs-slide${i===0?" on":""}"><img src="${esc(h.image)}" data-ph="${phCover(h.p)}" alt="${esc(h.p.title)}" ${i>1?'loading="lazy"':""}></div>`).join("")}
     <div class="hs-shade"></div>
     <div class="hs-text wrap">
-      <div class="mono rv" style="--i:1">Архитектор · ${esc(A.city)} · бюро ON_Plane</div>
-      <h1 class="rv" style="--i:2">${esc(A.name)}</h1>
-      ${A.tagline?`<p class="rv" style="--i:3">${esc(A.tagline)}</p>`:""}
+      <div class="hero-eyebrow rv" style="--i:1">Архитектурное бюро Марии Родионовской</div>
+      <h1 class="hero-brand rv" style="--i:2">ON<span class="brand-underscore">_</span>Plane</h1>
+      <div class="hero-baseline rv" style="--i:3"><p>${esc(A.tagline)}</p><span>Частные интерьеры · Москва</span></div>
     </div>
     <a class="hs-cap" id="hsCap" href="#p-${hero[0]?.p.slug||""}"><span class="mono" id="hsNum"></span><span id="hsTitle"></span><span aria-hidden="true">→</span></a>
     <div class="hs-dots" id="hsDots">${hero.map((h,i)=>`<button type="button" aria-label="Проект ${i+1}"><i></i></button>`).join("")}</div>
-    <button class="hs-down" id="hsDown" type="button">Проекты <span aria-hidden="true">↓</span></button>
+    <button class="hs-down" id="hsDown" type="button">Смотреть проекты</button>
+    <div class="hero-tools"><button id="introReplay" type="button">Заставка</button><button id="heroPause" type="button" aria-pressed="false">Пауза слайд-шоу</button></div>
   </section>
 
+  ${renderFeaturedProject()}
+  ${renderPublications()}
   <section class="works wrap" id="works">
     <div class="works-head">
       <h2>Проекты</h2>
@@ -897,10 +1096,25 @@ function renderHome(){
     dots.forEach((d,k)=>{d.classList.toggle("on",k===cur); d.style.setProperty("--dur",DUR+"ms")});
     const nx=slides[(cur+1)%slides.length]?.querySelector("img"); if(nx) nx.loading="eager";
   }
-  function play(){clearInterval(timer); if(slides.length>1) timer=setInterval(()=>show(cur+1),DUR)}
+  let paused=reduceMotion;
+  function play(){clearInterval(timer); if(slides.length>1 && !paused) timer=setInterval(()=>show(cur+1),DUR)}
   dots.forEach((d,k)=>d.addEventListener("click",()=>{show(k);play()}));
-  document.getElementById("hsDown").addEventListener("click",()=>document.getElementById("works").scrollIntoView({behavior:"smooth"}));
-  cur=0; show(0); slides[0].classList.remove("was"); play();
+  document.getElementById("hsDown").addEventListener("click",()=>document.getElementById("featuredProject").scrollIntoView({behavior:reduceMotion?"auto":"smooth"}));
+  cur=0; show(0); slides[0].classList.remove("was");
+  const hs=document.getElementById("hs"), pause=document.getElementById("heroPause");
+  function syncPause(){pause.textContent=paused?"Продолжить слайд-шоу":"Пауза слайд-шоу";pause.setAttribute("aria-pressed",String(paused));hs.classList.toggle("is-paused",paused)}
+  pause.addEventListener("click",()=>{paused=!paused;syncPause();play()});syncPause();
+  let introTimer;
+  function runIntro(){
+    if(reduceMotion)return;
+    clearInterval(timer);clearTimeout(introTimer);hs.classList.remove("intro-running");void hs.offsetWidth;hs.classList.add("intro-running");
+    introTimer=setTimeout(()=>{hs.classList.remove("intro-running");play()},2200);
+  }
+  document.getElementById("introReplay").addEventListener("click",runIntro);
+  let seen=false;try{seen=sessionStorage.getItem("onplane-intro-v1")==="seen";sessionStorage.setItem("onplane-intro-v1","seen")}catch(e){}
+  if(!seen && !reduceMotion && location.hash!=="#publications")runIntro();else play();
+  const visibility=()=>{if(document.hidden)clearInterval(timer);else if(!hs.classList.contains("intro-running"))play()};
+  document.addEventListener("visibilitychange",visibility);
 
   /* сетка / список */
   $view.querySelectorAll(".viewtog button").forEach(bt=>bt.addEventListener("click",()=>{
@@ -923,13 +1137,13 @@ function renderHome(){
     });
   }
   revealIn($view);
-  stopHome=()=>{clearInterval(timer); cancelAnimationFrame(raf); raf=0};
+  stopHome=()=>{clearInterval(timer);clearTimeout(introTimer);document.removeEventListener("visibilitychange",visibility);cancelAnimationFrame(raf);raf=0};
 }
 
 function renderProject(p){
   const i=P.indexOf(p), next=P[(i+1)%P.length], prev=P[(i-1+P.length)%P.length];
   const slides=[{src:coverOf(p),ph:phCover(p),cap:"Общий вид"}].concat((p.gallery||[]).map((g,k)=>({src:galOf(p,g,k),ph:placeholder(p.slug+"-"+k,g.caption||("Фото "+(k+1))),cap:g.caption||""})));
-  const specs=[["Место",p.location],["Год",p.year],["Площадь",p.area],["Статус",p.status],["Заказчик",p.client],["Команда",p.team]].filter(s=>s[1]);
+  const specs=[["Место",p.location],["Год",p.year],[p.slug==="domashny"?"Формат":"Площадь",p.area],["Статус",p.status],["Заказчик",p.client],["Команда",p.team]].filter(s=>s[1]);
   $view.innerHTML=`
   <section class="ps" id="ps" aria-roledescription="слайдер" aria-label="Фотографии проекта">
     <div class="ps-track" id="psTrack">
@@ -942,7 +1156,7 @@ function renderProject(p){
     <div class="ps-bar"><i id="psBar"></i></div>
   </section>
   ${slides.length>1?`<div class="ps-thumbs wrap" id="psThumbs">${slides.map((sl,k)=>`<button type="button" data-k="${k}" aria-label="Показать фото ${k+1}${sl.cap?": "+esc(sl.cap):""}"><img src="${sl.src}" data-ph="${sl.ph}" alt="" loading="lazy"></button>`).join("")}</div>`:""}
-  <section class="p-body wrap">
+  ${p.slug==="domashny"?renderVintageStory(p,specs):`<section class="p-body wrap">
     <dl class="specs rv" style="--i:4">${specs.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
     <div class="p-text rv" style="--i:5">
       ${p.lead?`<p class="lead">${esc(p.lead)}</p>`:""}
@@ -950,6 +1164,7 @@ function renderProject(p){
       ${p.press?.length?`<div class="press"><h2 class="mono">Публикации</h2><ul>${p.press.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener"><span class="pn">${esc(x.name)}</span><span class="pt">${esc(x.title)}</span><span class="pk">${esc(x.kind)}</span><span class="pa" aria-hidden="true">↗</span></a></li>`).join("")}</ul></div>`:""}
     </div>
   </section>
+  `}
   ${p.backstage?.length?`<section class="bs wrap" aria-labelledby="bs-h">
     <div class="bs-head"><h2 id="bs-h">Бэкстейдж съёмки</h2><span class="mono">${p.backstage.length} видео</span></div>
     <div class="bs-row">${p.backstage.map((v,k)=>`<figure class="bs-item"><video src="${esc(v.video)}" poster="${esc(v.poster||"")}" preload="none" playsinline controls controlslist="nodownload"></video>${v.title?`<figcaption>${esc(v.title)}</figcaption>`:""}</figure>`).join("")}</div>
@@ -960,7 +1175,10 @@ function renderProject(p){
   </a>${footer()}`;
   $view.querySelectorAll(".bs video").forEach(v=>v.addEventListener("play",()=>{$view.querySelectorAll(".bs video").forEach(o=>{if(o!==v)o.pause()})}));
   initSlider(slides);
-  $view.querySelectorAll(".p-body,.bs,.next").forEach(e=>e.classList.add("reveal"));
+  $view.querySelectorAll("[data-story-image]").forEach(button=>button.addEventListener("click",()=>{
+    const index=slides.findIndex(sl=>sl.src===button.dataset.storyImage);if(index>=0)openLb(slides,index);
+  }));
+  $view.querySelectorAll(".p-body,.bs,.next,.story-chapter,.story-pair,.story-end").forEach(e=>e.classList.add("reveal"));
   revealIn($view);
 }
 
@@ -1049,7 +1267,7 @@ function renderAbout(){
       <div class="mono">${esc(A.city)}</div>
     </div>
     <div>
-      <div class="mono rv" style="--i:1">Об архитекторе</div>
+      <div class="mono rv" style="--i:1">ON_Plane · основатель бюро</div>
       <h1 class="rv" style="--i:2">${esc(A.name)}</h1>
       <p class="role rv" style="--i:3">${esc(A.role)}</p>
       <div class="bio rv" style="--i:4">${A.bio.map(t=>`<p>${esc(t)}</p>`).join("")}</div>
@@ -1099,15 +1317,18 @@ let busy=false, first=true;
 function route(){
   const h=location.hash.slice(1)||"home";
   if(h.startsWith("p-")){const p=P.find(x=>"p-"+x.slug===h);if(p)return{key:h,label:p.title,render:()=>renderProject(p),nav:"home"}}
+  if(h==="publications")return{key:h,label:"Публикации",render:renderHome,nav:"publications"};
   if(h==="about")return{key:h,label:A.name,render:renderAbout,nav:"about"};
   if(h==="contacts")return{key:h,label:"Контакты",render:renderContacts,nav:"contacts"};
   return{key:"home",label:"Проекты",render:renderHome,nav:"home"};
 }
 function paint(r){
+  if(lb.classList.contains("open"))closeLb();
   stopHome(); stopHome=()=>{}; window.__ps=null;
   r.render(); scrollTo(0,0);
+  if(r.key==="publications")document.getElementById("publications").scrollIntoView({behavior:"auto"});
   document.querySelectorAll("[data-nav]").forEach(a=>{if(a.dataset.nav===r.nav)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  document.title=r.key==="home"?`${A.name} — архитектор`:`${r.label} — ${A.name}`;
+  document.title=r.key==="home"?`ON_Plane — архитектурное бюро Марии Родионовской`:`${r.label} — ON_Plane`;
 }
 async function go(){
   const r=route();
@@ -1142,10 +1363,10 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open
 matchMedia("(min-width:761px)").addEventListener("change",e=>{if(e.matches)setMenu(false)});
 
 /* ============================ ПРОСМОТР ФОТО ============================ */
-const lb=document.getElementById("lb"); let lbSet=[], lbI=0;
+const lb=document.getElementById("lb"); let lbSet=[], lbI=0,lbReturnFocus=null;
 function drawLb(){document.getElementById("lbHold").innerHTML=`<img src="${lbSet[lbI].src}" data-ph="${lbSet[lbI].ph||""}" alt="${esc(lbSet[lbI].cap)}">`;document.getElementById("lbCount").textContent=`${lbI+1} / ${lbSet.length}${lbSet[lbI].cap?" · "+lbSet[lbI].cap:""}`}
-function openLb(set,i){lbSet=set;lbI=i;drawLb();lb.classList.add("open");document.getElementById("lbClose").focus()}
-function closeLb(){lb.classList.remove("open")}
+function openLb(set,i){lbReturnFocus=document.activeElement;lbSet=set;lbI=i;drawLb();lb.inert=false;lb.classList.add("open");document.getElementById("view").inert=true;document.querySelector(".bar").inert=true;document.body.classList.add("gallery-open");document.getElementById("lbClose").focus()}
+function closeLb(){lb.classList.remove("open");lb.inert=true;document.getElementById("view").inert=false;document.querySelector(".bar").inert=false;document.body.classList.remove("gallery-open");if(lbReturnFocus?.isConnected)lbReturnFocus.focus({preventScroll:true})}
 const step=d=>{lbI=(lbI+d+lbSet.length)%lbSet.length;drawLb()};
 document.getElementById("lbClose").onclick=closeLb;
 (()=>{let x=0,y=0;const h=document.getElementById("lbHold");
@@ -1160,7 +1381,11 @@ addEventListener("keydown",e=>{
     if(e.key==="ArrowRight"){window.__ps.go(1)} else if(e.key==="ArrowLeft"){window.__ps.go(-1)}
   }
 });
-addEventListener("keydown",e=>{if(!lb.classList.contains("open"))return;if(e.key==="Escape")closeLb();if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+addEventListener("keydown",e=>{
+  if(!lb.classList.contains("open"))return;
+  if(e.key==="Escape")closeLb();if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1);
+  if(e.key==="Tab"){const controls=[document.getElementById("lbClose"),document.getElementById("lbPrev"),document.getElementById("lbNext")];const current=controls.indexOf(document.activeElement);e.preventDefault();controls[(current+(e.shiftKey?-1:1)+controls.length)%controls.length].focus()}
+});
 
 go();
 </script>
